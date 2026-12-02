@@ -1,0 +1,72 @@
+/* Página de análise do admin — carregar DEPOIS de admin.css e usuarios.css */
+
+/* ---------- Cartão "Status de aprovações" ---------- */
+.analise-resumo {
+    max-width: 690px;
+    margin-bottom: 40px;
+    padding: 22px 26px 26px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    box-shadow: var(--adm-sombra);
+}
+
+.analise-resumo h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--texto);
+}
+
+.analise-resumo h2 i {
+    font-size: 1.8rem;
+    color: var(--rosa);
+}
+
+.resumo-itens {
+    display: flex;
+}
+
+.resumo-item {
+    padding: 4px 26px;
+    border-right: 1px solid #bbb;
+}
+
+.resumo-item:first-child {
+    padding-left: 0;
+}
+
+.resumo-item:last-child {
+    border-right: none;
+}
+
+.resumo-item .rotulo {
+    display: block;
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    color: #555;
+}
+
+.resumo-item .numero {
+    display: block;
+    margin-top: 6px;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--texto);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+    .resumo-itens {
+        flex-wrap: wrap;
+        row-gap: 16px;
+    }
+
+    .resumo-item {
+        padding: 4px 18px;
+    }
+}

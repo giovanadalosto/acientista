@@ -1,0 +1,605 @@
+/* =====================================================
+   Estilos das páginas de administrador (A cientistA)
+   Carregar DEPOIS de base.css, header.css e footer.css
+   ===================================================== */
+
+   :root {
+    --adm-sidebar: 216px;
+    --adm-rosa-card: #e0206f;
+    --adm-amarelo: #fcc245;
+    --adm-roxo: #6554c0;
+    --adm-laranja: #fdb383;
+    --adm-borda: #d9d9d9;
+    --adm-sombra: 0 4px 10px rgba(0, 0, 0, .18);
+}
+
+body {
+    font-family: "Xmind", sans-serif;
+}
+
+/* ---------- Estrutura: menu lateral + conteúdo ---------- */
+.adm-layout {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+    background: #fff;
+}
+
+.adm-sidebar {
+    flex: 0 0 var(--adm-sidebar);
+    background: linear-gradient(180deg, #f9065f 0%, #e91483 100%);
+    color: #fff;
+    padding: 22px 0;
+}
+
+.adm-sidebar .adm-logo {
+    display: block;
+    padding: 0 22px 26px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.adm-sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.adm-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1rem;
+    border-left: 4px solid transparent;
+    transition: background-color .2s ease;
+}
+
+.adm-sidebar nav a i {
+    font-size: 1.3rem;
+}
+
+.adm-sidebar nav a:hover {
+    background: rgba(255, 255, 255, .15);
+}
+
+/* Item da página atual (adicionar class="ativo" no link) */
+.adm-sidebar nav a.ativo {
+    background: rgba(255, 255, 255, .22);
+    border-left-color: #fff;
+    font-weight: 700;
+}
+
+.adm-sidebar nav a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+}
+
+.adm-conteudo {
+    flex: 1;
+    min-width: 0; /* deixa a tabela rolar em vez de estourar o layout */
+    padding: 0 40px 50px;
+}
+
+/* ---------- Barra superior: breadcrumb + usuário ---------- */
+.adm-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0 36px;
+}
+
+.adm-breadcrumb {
+    font-size: 1.4rem;
+    color: #999;
+}
+
+.adm-breadcrumb a {
+    color: #999;
+    text-decoration: none;
+}
+
+.adm-breadcrumb a:hover {
+    color: var(--rosa);
+}
+
+.adm-breadcrumb strong {
+    color: var(--texto);
+    font-weight: 400;
+}
+
+.adm-usuario {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 1.3rem;
+}
+
+.adm-usuario a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.adm-usuario a:hover {
+    color: var(--rosa);
+}
+
+.adm-usuario i {
+    font-size: 1.9rem;
+}
+
+/* ---------- Cartões de indicadores (3 coloridos) ---------- */
+.adm-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.indicador {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 22px;
+    min-height: 170px;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    border-radius: 8px;
+    box-shadow: var(--adm-sombra);
+    transition: transform .2s ease;
+}
+
+.indicador:hover {
+    transform: translateY(-4px);
+}
+
+.indicador:focus-visible {
+    outline: 3px solid var(--rosa-claro);
+    outline-offset: 3px;
+}
+
+.indicador.rosa    { background: var(--adm-rosa-card); }
+.indicador.amarelo { background: var(--adm-amarelo); }
+.indicador.roxo    { background: var(--adm-roxo); }
+
+/* Círculo branco com o ícone */
+.indicador .icone {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86px;
+    height: 86px;
+    background: #fff;
+    border-radius: 50%;
+    font-size: 2.6rem;
+}
+
+.indicador.rosa .icone    { color: var(--adm-rosa-card); }
+.indicador.amarelo .icone { color: var(--adm-amarelo); }
+.indicador.roxo .icone    { color: var(--adm-roxo); }
+
+.indicador .rotulo {
+    display: block;
+    font-size: 1.1rem;
+    line-height: 1.3;
+}
+
+.indicador .numero {
+    display: block;
+    font-size: 3.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.indicador .seta-card {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    font-size: 1.4rem;
+}
+
+/* ---------- Gráficos ---------- */
+.adm-graficos {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.adm-caixa {
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    box-shadow: var(--adm-sombra);
+    padding: 18px 22px 22px;
+}
+
+.adm-caixa h2,
+.adm-caixa h3 {
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e6e6e6;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #555;
+}
+
+/* Envolver o <canvas> do gráfico nesta div */
+.grafico {
+    position: relative;
+    height: 240px;
+}
+
+.grafico canvas {
+    max-width: 100%;
+}
+
+/* ---------- Tabelas (pendentes e listagens) ---------- */
+.adm-tabela-caixa {
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    box-shadow: var(--adm-sombra);
+    padding: 22px 14px 14px;
+}
+
+.adm-tabela-caixa > h2 {
+    padding: 0 10px 14px;
+    text-transform: uppercase;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: #555;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+.adm-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.adm-tabela th {
+    padding: 12px 10px;
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 2px solid var(--adm-borda);
+    white-space: nowrap;
+}
+
+.adm-tabela td {
+    padding: 12px 10px;
+    vertical-align: middle;
+    color: #555;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.adm-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.adm-tabela tbody tr:hover {
+    background: #fdf2f7;
+}
+
+/* Foto/avatar + texto na mesma célula */
+.celula-midia {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.celula-midia img,
+.avatar {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #d9d9d9;
+}
+
+.celula-midia img.foto-grande {
+    width: 116px;
+    height: 68px;
+}
+
+.avatar {
+    border-radius: 50%;
+}
+
+/* Etiquetas de status */
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+.status.analise   { background: var(--adm-laranja); color: #7a3a10; }
+.status.aprovada  { background: #bfe8c9; color: #1f6b35; }
+.status.rejeitada { background: #f6b8bd; color: #8c1d2a; }
+.status.admin     { background: var(--rosa-claro); color: #fff; }
+.status.comum     { background: #e3e3e3; color: #555; }
+
+/* Ações (editar / excluir) alinhadas à direita */
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    font-size: 1.3rem;
+}
+
+.acoes a {
+    color: #555;
+    text-decoration: none;
+}
+
+.acoes a:hover        { color: var(--rosa); }
+.acoes a.excluir:hover { color: #c0182f; }
+
+/* ---------- Barra de ações acima das listagens ---------- */
+.adm-barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.adm-barra h1 {
+    text-transform: uppercase;
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: #555;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    font: inherit;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.btn-rosa {
+    background: var(--rosa);
+    color: #fff;
+}
+
+.btn-rosa:hover {
+    background: var(--rosa-escuro);
+}
+
+.btn-neutro {
+    background: #e3e3e3;
+    color: #444;
+}
+
+.btn-neutro:hover {
+    background: #d3d3d3;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--rosa-claro);
+    outline-offset: 3px;
+}
+
+/* ---------- Formulários (cadastrar / editar) ---------- */
+.adm-form {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 34px 40px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    box-shadow: var(--adm-sombra);
+}
+
+.adm-form h1 {
+    padding-bottom: 20px;
+    margin-bottom: 26px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1.6rem;
+    font-weight: 400;
+    border-bottom: 2px solid var(--rosa-claro);
+}
+
+.adm-form label {
+    display: block;
+    margin: 0 0 6px 2px;
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+.adm-form input[type="text"],
+.adm-form input[type="email"],
+.adm-form input[type="password"],
+.adm-form input[type="date"],
+.adm-form select,
+.adm-form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 20px;
+    background: #f2f2f2;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+}
+
+.adm-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.adm-form input:focus,
+.adm-form select:focus,
+.adm-form textarea:focus {
+    outline: none;
+    border-color: var(--rosa);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(228, 25, 111, .25);
+}
+
+.adm-form input[type="radio"],
+.adm-form input[type="checkbox"] {
+    accent-color: var(--rosa);
+    margin-right: 6px;
+}
+
+.adm-form .opcao {
+    display: block;
+    margin-bottom: 8px;
+    text-transform: none;
+    font-size: 1rem;
+}
+
+.adm-form .grupo {
+    margin-bottom: 20px;
+}
+
+.adm-form img.foto-atual {
+    display: block;
+    width: 150px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.adm-form .botoes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.adm-mensagem {
+    margin-bottom: 22px;
+    padding: 12px 16px;
+    background: #fde8f1;
+    color: #a10d4b;
+    border-radius: 6px;
+}
+
+.adm-mensagem h3 {
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* ---------- Detalhes de oportunidade em análise ---------- */
+.adm-detalhe {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 30px;
+}
+
+.adm-detalhe img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.etiqueta {
+    padding: 6px 14px;
+    background: var(--rosa-claro);
+    color: #fff;
+    border-radius: 40px;
+    font-size: .9rem;
+}
+
+/* ---------- Celular / tablet ---------- */
+@media (max-width: 1000px) {
+    .adm-indicadores,
+    .adm-graficos,
+    .adm-detalhe {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .adm-layout {
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    .adm-sidebar {
+        flex: none;
+        padding: 14px 0 8px;
+    }
+
+    .adm-sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .adm-sidebar nav a {
+        padding: 10px 14px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+
+    .adm-sidebar nav a.ativo {
+        border-bottom-color: #fff;
+    }
+
+    .adm-conteudo {
+        padding: 0 16px 36px;
+    }
+
+    .adm-topo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .adm-breadcrumb {
+        font-size: 1.15rem;
+    }
+
+    .adm-form {
+        padding: 26px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .indicador,
+    .adm-sidebar nav a,
+    .btn {
+        transition: none;
+    }
+}

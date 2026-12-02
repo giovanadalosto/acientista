@@ -1,0 +1,416 @@
+/* Listagens do admin (usuários e oportunidades) — carregar DEPOIS de base.css, footer.css e admin.css */
+
+.lista-titulo {
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: #555;
+}
+
+/* ---------- Busca, botão de filtros e botão de cadastro ---------- */
+.lista-ferramentas {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.busca-lista {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.busca-lista i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #999;
+}
+
+.busca-lista input {
+    width: 100%;
+    padding: 12px 14px 12px 44px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+.busca-lista input:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(228, 25, 111, .2);
+}
+
+.botao-filtros {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+    font: inherit;
+    font-size: .95rem;
+    text-transform: uppercase;
+    color: #888;
+    cursor: pointer;
+}
+
+.botao-filtros i {
+    font-size: 1.1rem;
+}
+
+.botao-filtros:hover {
+    color: var(--rosa);
+    border-color: var(--rosa);
+}
+
+/* ---------- Caixa de filtros ---------- */
+.caixa-filtros {
+    display: none; /* o JavaScript mostra ao clicar em FILTROS */
+    margin-bottom: 26px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 8px;
+}
+
+.caixa-filtros div {
+    display: inline-block;
+    margin-right: 25px;
+    font-size: .95rem;
+    vertical-align: bottom;
+}
+
+.caixa-filtros select,
+.caixa-filtros input {
+    margin-top: 5px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.botao-aplicar {
+    padding: 10px 20px;
+    background: var(--rosa);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.botao-aplicar:hover {
+    background: var(--rosa-escuro);
+}
+
+.limpar {
+    margin-left: 10px;
+    color: #888;
+    text-decoration: none;
+}
+
+.limpar:hover {
+    color: var(--rosa);
+}
+
+/* ---------- Caixa e tabela ---------- */
+.lista-caixa {
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 12px;
+    box-shadow: var(--adm-sombra);
+    overflow: hidden;
+}
+
+.listagem th {
+    padding: 16px 14px;
+    background: #e9ecef;
+    border-right: 2px solid #fff;
+    border-bottom: none;
+    text-align: center;
+    text-transform: none;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #555;
+}
+
+.listagem td {
+    padding: 14px;
+    border-bottom: 1px solid #bdbdbd;
+}
+
+.listagem .centro {
+    text-align: center;
+}
+
+.listagem .acoes a {
+    color: var(--rosa);
+    font-size: 1.4rem;
+}
+
+.listagem .acoes a.excluir:hover {
+    color: #c0182f;
+}
+
+/* Tabela menor (oportunidades) */
+.listagem.pequena th {
+    padding: 12px 10px;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.listagem.pequena td {
+    padding: 12px 10px;
+    font-size: .95rem;
+    white-space: nowrap;
+}
+
+.listagem.pequena .acoes a {
+    font-size: 1.1rem;
+}
+
+/* ---------- Rodapé e paginação ---------- */
+.rodape-tabela {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 26px 24px;
+    font-size: .95rem;
+    color: #666;
+}
+
+.paginacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.paginacao a {
+    color: #888;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+.paginacao .pg {
+    padding: 2px 8px;
+    background: #e9ecef;
+    border-radius: 3px;
+    color: var(--rosa);
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.paginacao .pg.ativa {
+    background: var(--rosa);
+    color: #fff;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 800px) {
+    .lista-titulo { font-size: 1.7rem; }
+    .lista-ferramentas .btn { width: 100%; }
+}
+
+/* ---------- Formulário de edição (card em 2 colunas) ---------- */
+.form-editar {
+    padding: 34px 36px 30px;
+    background: #fff;
+    border: 1px solid var(--adm-borda);
+    border-radius: 12px;
+    box-shadow: var(--adm-sombra);
+}
+
+.form-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+}
+
+.form-editar label {
+    display: block;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+.form-editar input[type="text"],
+.form-editar input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+}
+
+.form-editar input:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(228, 25, 111, .2);
+}
+
+.form-editar label.opcao {
+    text-transform: none;
+    font-size: 1.1rem;
+}
+
+.form-editar input[type="checkbox"] {
+    accent-color: var(--rosa);
+    margin-right: 10px;
+}
+
+.form-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 28px;
+    margin-top: 10px;
+}
+
+.form-botoes .btn {
+    min-width: 185px;
+    border-radius: 6px;
+}
+
+@media (max-width: 800px) {
+    .form-colunas { grid-template-columns: 1fr; }
+    .form-botoes .btn { min-width: 0; flex: 1; }
+}
+
+/* ---------- Olhinho da senha ---------- */
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 44px !important;
+}
+
+.campo-senha i {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    font-size: 1.2rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.campo-senha i:hover {
+    color: var(--rosa);
+}
+
+/* ---------- Extras do formulário de oportunidade ---------- */
+.form-editar input[type="date"],
+.form-editar select,
+.form-editar textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+}
+
+.form-editar input[type="text"]:disabled {
+    color: #777;
+}
+
+.form-editar textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.form-editar select:focus,
+.form-editar textarea:focus {
+    outline: none;
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(228, 25, 111, .2);
+}
+
+.form-editar input[type="radio"] {
+    accent-color: var(--rosa);
+    margin-right: 10px;
+}
+
+/* Foto + "Editar foto" */
+.area-foto img {
+    display: block;
+    width: 320px;
+    height: 180px;
+    object-fit: cover;
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.form-editar label.editar-foto {
+    display: inline-block;
+    margin-left: 56px;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 1.4rem;
+}
+
+.form-editar label.editar-foto:hover {
+    color: var(--rosa);
+}
+
+.area-foto input[type="file"] {
+    display: none;
+}
+
+.adm-layout {
+    min-height: 0;
+    flex: 1 0 auto;
+}
+
+/* Campo de foto visível (cadastro) */
+.area-foto input[type="file"].campo-arquivo {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1rem;
+    color: #777;
+    cursor: pointer;
+}
+
+.area-foto input[type="file"].campo-arquivo::file-selector-button {
+    margin-right: 14px;
+    padding: 10px 20px;
+    background: var(--rosa);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+.area-foto input[type="file"].campo-arquivo::file-selector-button:hover {
+    background: var(--rosa-escuro);
+}

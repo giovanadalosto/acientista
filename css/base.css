@@ -1,0 +1,30 @@
+/* Reset, cores e fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --rosa: #e31672;
+    --rosa-escuro: #c4125c;
+    --rosa-claro: #f08cb8;
+    --fundo: #fff8f8;
+    --texto: #2b2b2b;
+    --margem-lateral: 7%;
+}
+
+body {
+    font-family: "Xmind", sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+
+    /* Rodapé sempre embaixo, mesmo em páginas curtas */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}

@@ -1,0 +1,157 @@
+:root {
+    --rosa: #e31672;
+}
+
+body {
+    font-family: "Xmind", sans-serif;
+    margin: 0;
+}
+
+/* ---------- Faixa rosa ---------- */
+.header {
+    background: var(--rosa);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+}
+
+.header .logo {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.6rem;
+}
+
+.header nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header nav a,
+.header nav span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+.header nav a:hover {
+    text-decoration: underline;
+}
+
+.header nav i {
+    font-size: 1.3rem;
+}
+
+/* ---------- Pesquisa animada ---------- */
+
+/* FECHADA: só o texto "Pesquisar" + lupa, igual aos outros links */
+.pesquisa {
+    display: flex;
+    align-items: center;
+    border-radius: 40px;
+    background: transparent;
+    transition: background-color .3s ease;
+}
+
+.pesquisa input {
+    width: 0;
+    padding: 8px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1rem;
+    color: #2b2b2b;
+    opacity: 0;
+    visibility: hidden; /* some do Tab e do leitor de tela enquanto fechada */
+    transition: width .35s ease, padding .35s ease, opacity .2s ease, visibility 0s .35s;
+}
+
+.pesquisa-botao {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 8px 0;
+    color: #fff;
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: padding .35s ease, color .3s ease;
+}
+
+.pesquisa-rotulo {
+    display: block;
+    max-width: 6rem;
+    margin-right: 6px;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 1;
+    transition: max-width .35s ease, margin-right .35s ease, opacity .2s ease;
+}
+
+.pesquisa:not(.aberta) .pesquisa-botao:hover .pesquisa-rotulo {
+    text-decoration: underline;
+}
+
+/* ABERTA: vira uma barra branca; o texto "Pesquisar" some e o campo aparece */
+.pesquisa.aberta {
+    background: #fff;
+}
+
+.pesquisa.aberta input {
+    width: min(16rem, 45vw);
+    padding: 8px 6px 8px 20px;
+    opacity: 1;
+    visibility: visible;
+    transition: width .35s ease, padding .35s ease, opacity .25s ease .1s, visibility 0s;
+}
+
+.pesquisa.aberta .pesquisa-botao {
+    padding: 8px 16px 8px 6px;
+    color: var(--rosa);
+}
+
+.pesquisa.aberta .pesquisa-rotulo {
+    max-width: 0;
+    margin-right: 0;
+    opacity: 0;
+}
+
+.pesquisa:focus-within {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .6);
+}
+
+/* Quem prefere menos movimento no sistema não vê a animação */
+@media (prefers-reduced-motion: reduce) {
+    .pesquisa,
+    .pesquisa input,
+    .pesquisa-botao,
+    .pesquisa-rotulo {
+        transition: none;
+    }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .pesquisa.aberta input {
+        width: min(14rem, 55vw);
+    }
+}
